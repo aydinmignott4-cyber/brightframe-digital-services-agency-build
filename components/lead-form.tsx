@@ -1,0 +1,9 @@
+import { saveLead } from "@/app/actions/leads";
+import { NEEDS, type Lead } from "@/lib/types";
+import { ActionForm } from "./client";
+import { Check, Field } from "./ui";
+
+export function LeadForm({ lead }: { lead?: Lead }) {
+  return <ActionForm action={saveLead} submit={lead ? "Save details" : "Add lead"} hidden={lead ? { id: lead.id } : {}}><Field label="Business name" name="business" defaultValue={lead?.business} required /><div className="grid gap-4 sm:grid-cols-2"><Field label="Contact person" name="contact_name" defaultValue={lead?.contact_name} optional /><Field label="Email" name="email" type="email" defaultValue={lead?.email} optional /><Field label="Phone" name="phone" type="tel" defaultValue={lead?.phone} optional /><Field label="Website or social page" name="website" type="url" placeholder="https://" defaultValue={lead?.website} optional /><Field label="City" name="city" defaultValue={lead?.city} optional /><Field label="Industry" name="industry" defaultValue={lead?.industry} optional /><Field label="Where you found them" name="source" defaultValue={lead?.source} optional /><Field label="Possible value in dollars" name="value_cents" inputMode="decimal" defaultValue={lead?.value_cents ? lead.value_cents / 100 : ""} optional /><Field label="Follow up on" name="follow_up" id="lf-follow" type="date" defaultValue={lead?.follow_up ?? ""} optional /></div>
+    <fieldset><legend className="label">What they might need</legend><div className="flex flex-wrap gap-x-5">{NEEDS.map((n) => <label key={n} className="flex min-h-10 items-center gap-2"><input type="checkbox" name="needs" value={n} defaultChecked={lead?.needs.includes(n)} className="size-5 accent-leaf" />{n}</label>)}</div></fieldset><Check label="They contacted me first, or agreed to hear from me" name="warm" defaultChecked={lead?.warm} /></ActionForm>;
+}

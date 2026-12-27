@@ -1,0 +1,20 @@
+# One-step setup for render.com: New > Blueprint > choose this repository.
+services:
+  - type: web
+    name: brightframe-digital
+    runtime: node
+    plan: free # change to "starter" when you have customers, so the site never sleeps
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /robots.txt # deliberately doesn't touch the database, so Neon can sleep and stay free
+    envVars:
+      - { key: NODE_VERSION, value: 22.24.0 }
+      - { key: SITE_URL, sync: false }
+      - { key: DATABASE_URL, sync: false }
+      - { key: ADMIN_EMAIL, sync: false }
+      - { key: ADMIN_PASSWORD, sync: false }
+      - { key: STRIPE_SECRET_KEY, sync: false }
+      - { key: STRIPE_WEBHOOK_SECRET, sync: false }
+      - { key: RESEND_API_KEY, sync: false }
+      - { key: EMAIL_FROM, sync: false }
+      - { key: ANTHROPIC_API_KEY, sync: false }
