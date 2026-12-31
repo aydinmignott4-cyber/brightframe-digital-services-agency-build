@@ -67,7 +67,11 @@ You need JDK 21.
 ./gradlew runClientGameTest     # plays through every feature in the real game
 ```
 
-On Linux without a screen, run the last one with `xvfb-run -a`. Its screenshots are in `build/run/clientGameTest/screenshots`.
+The last one saves screenshots in `build/run/clientGameTest/screenshots`. On Linux without a screen, start it like this:
+
+```
+xvfb-run -a -s "-screen 0 1920x1080x24 +extension GLX" ./gradlew runClientGameTest
+```
 
 | Package | What's in it |
 | --- | --- |
