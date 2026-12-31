@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "anchor-speed",
+	"version": "${version}",
+	"name": "Anchor Speed",
+	"description": "Charges Respawn Anchors twice as fast while the use button is held. Works in single-player and on servers that also have this mod installed.",
+	"license": "All-Rights-Reserved",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.anchorspeed.AnchorSpeed"
+		]
+	},
+	"mixins": [
+		{
+			"config": "anchor-speed.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.17.0",
+		"minecraft": "1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

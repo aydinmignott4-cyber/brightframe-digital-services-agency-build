@@ -1,0 +1,12 @@
+{
+	"schemaVersion": 1,
+	"id": "anchor-speed-test",
+	"version": "1.0.0",
+	"name": "Anchor Speed tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": [
+			"com.anchorspeed.test.AnchorSpeedTest"
+		]
+	}
+}
