@@ -5,3 +5,7 @@ node_modules
 *.tsbuildinfo
 next-env.d.ts
 .DS_Store
+
+# Paid product: this repo is public, so keep the files buyers pay for out of it
+store/product/
+store/build_planner.py
