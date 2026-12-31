@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "anchorboost",
+  "version": "${version}",
+  "name": "AnchorBoost",
+  "description": "Faster, smoother respawn anchor PvP: one-key item selection, a compact HUD, and anchors that clear the moment you set them off. Client-side only.",
+  "authors": ["AnchorBoost"],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/anchorboost/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.anchorboost.AnchorBoostClient"],
+    "modmenu": ["dev.anchorboost.compat.ModMenuPage"]
+  },
+  "mixins": ["anchorboost.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

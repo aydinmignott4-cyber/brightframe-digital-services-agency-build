@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "anchorboost-gametest",
+  "version": "1.0.0",
+  "name": "AnchorBoost in-game tests",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "dev.anchorboost.gametest.AnchorTests",
+      "dev.anchorboost.gametest.MenuTests",
+      "dev.anchorboost.gametest.HudTests"
+    ]
+  },
+  "mixins": ["anchorboost-gametest.mixins.json"],
+  "depends": {
+    "anchorboost": "*",
+    "fabric-api": "*"
+  }
+}
